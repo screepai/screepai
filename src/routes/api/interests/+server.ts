@@ -6,8 +6,7 @@ import {
    MAL_ACCESS_TOKEN,
    VNDB_USER,
    VNDB_TOKEN,
-   LASTFM_USERNAME,
-   LASTFM_API_KEY,
+   LISTENBRAINZ_USERNAME,
 } from "$app/env/private";
 
 import { aggregateInterests, emptyInterestCollection } from "../../../lib/interests/score";
@@ -18,30 +17,20 @@ import { fetchVndbVisualNovels } from "../../../lib/interests/sources/vndb";
 
 import type { InterestsResponse, MediaEntry } from "../../../lib/interests/types";
 
-import { fetchLastfmTopTracks } from "../../../lib/interests/sources/lastfm";
+import { fetchListenBrainzTopTracks } from "../../../lib/interests/sources/listenbrainz";
 import { resolveMediaDetails } from "../../../lib/interests/details";
 import { featuredMediaUrls } from "../../../lib/interests/references";
 
 export const prerender = false;
 
 export const GET: RequestHandler = async ({ fetch, setHeaders }) => {
-   setHeaders({
-      "cache-control": [
-         "public",
-         "max-age=0",
-         "s-maxage=21600",
-         "stale-while-revalidate=86400",
-      ].join(", "),
-   });
-
    const warnings: string[] = [];
    const malUsername = MAL_USERNAME.trim();
    const malClientId = MAL_CLIENT_ID.trim();
    const malAccessToken = MAL_ACCESS_TOKEN.trim();
    const vndbUser = VNDB_USER.trim();
    const vndbToken = VNDB_TOKEN.trim();
-   const lastfmUsername = LASTFM_USERNAME.trim();
-   const lastfmApiKey = LASTFM_API_KEY.trim();
+   const listenbrainzUsername = LISTENBRAINZ_USERNAME.trim();
 
    const malConfig =
       malUsername && malClientId
@@ -60,8 +49,8 @@ export const GET: RequestHandler = async ({ fetch, setHeaders }) => {
       console.warn("VNDB_USER is missing.");
    }
 
-   if (!lastfmUsername || !lastfmApiKey) {
-      console.warn("LASTFM_USERNAME or LASTFM_API_KEY is missing.");
+   if (!listenbrainzUsername) {
+      console.warn("LISTENBRAINZ_USERNAME is missing.");
    }
 
    const malProfileUrl = malUsername
@@ -69,23 +58,23 @@ export const GET: RequestHandler = async ({ fetch, setHeaders }) => {
       : "";
 
    let music: InterestsResponse["music"] = {
-      source: "lastfm",
-      sourceLabel: "Last.fm",
-      profileUrl: lastfmUsername
-         ? `https://www.last.fm/user/${encodeURIComponent(lastfmUsername)}`
+      source: "listenbrainz",
+      sourceLabel: "ListenBrainz",
+      profileUrl: listenbrainzUsername
+         ? `https://listenbrainz.org/user/${encodeURIComponent(listenbrainzUsername)}`
          : "",
       period: "1month",
       tracks: [],
    };
 
-   const [animeResult, mangaResult, vndbResult, lastfmResult] = await Promise.allSettled([
+   const [animeResult, mangaResult, vndbResult, listenbrainzResult] = await Promise.allSettled([
       malConfig ? cachedMalList("anime", malConfig, fetch) : Promise.resolve(null),
       malConfig ? cachedMalList("manga", malConfig, fetch) : Promise.resolve(null),
       vndbUser
          ? fetchVndbVisualNovels({ user: vndbUser, token: vndbToken || undefined }, fetch)
          : Promise.resolve(null),
-      lastfmUsername && lastfmApiKey
-         ? fetchLastfmTopTracks(lastfmUsername, lastfmApiKey, fetch)
+      listenbrainzUsername
+         ? fetchListenBrainzTopTracks(listenbrainzUsername, fetch)
          : Promise.resolve(null),
    ]);
 
@@ -128,12 +117,12 @@ export const GET: RequestHandler = async ({ fetch, setHeaders }) => {
       warnings.push("Visual novel data is unavailable.");
    }
 
-   if (lastfmResult.status === "rejected") {
-      console.error(lastfmResult.reason);
+   if (listenbrainzResult.status === "rejected") {
+      console.error(listenbrainzResult.reason);
 
-      warnings.push("Last.fm data could not be loaded.");
-   } else if (lastfmResult.value) {
-      music = lastfmResult.value;
+      warnings.push("ListenBrainz data could not be loaded.");
+   } else if (listenbrainzResult.value) {
+      music = listenbrainzResult.value;
    }
 
    const { media, incomplete } = await resolveMediaDetails({
@@ -151,7 +140,7 @@ export const GET: RequestHandler = async ({ fetch, setHeaders }) => {
    if (incomplete) warnings.push("Some title details could not be loaded.");
 
    const response: InterestsResponse = {
-      version: 6,
+      version: 7,
 
       generatedAt: new Date().toISOString(),
 
@@ -200,6 +189,15 @@ export const GET: RequestHandler = async ({ fetch, setHeaders }) => {
       media,
       warnings,
    };
+
+   setHeaders({
+      "cache-control": [
+         "public",
+         "max-age=0",
+         music.tracks.length ? "s-maxage=21600" : "s-maxage=300",
+         music.tracks.length ? "stale-while-revalidate=86400" : "stale-while-revalidate=60",
+      ].join(", "),
+   });
 
    return Response.json(response);
 };

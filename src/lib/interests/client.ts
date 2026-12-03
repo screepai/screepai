@@ -2,7 +2,7 @@ import type { InterestsResponse, MediaDetails } from "./types";
 
 let interestsPromise: Promise<InterestsResponse> | null = null;
 let relationsPromise: Promise<Readonly<Record<string, MediaDetails>>> | null = null;
-export const INTERESTS_URL = "/api/interests?v=6";
+export const INTERESTS_URL = "/api/interests?v=7";
 
 export function preloadInterests() {
    if (interestsPromise) {

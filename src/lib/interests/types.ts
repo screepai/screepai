@@ -60,15 +60,15 @@ export type MusicTrack = {
 };
 
 export type MusicCollection = {
-   source: "lastfm";
-   sourceLabel: "Last.fm";
+   source: "listenbrainz";
+   sourceLabel: "ListenBrainz";
    profileUrl: string;
    period: "1month";
    tracks: readonly MusicTrack[];
 };
 
 export type InterestsResponse = {
-   version: 6;
+   version: 7;
    generatedAt: string;
    anime: InterestCollection;
    manga: InterestCollection;

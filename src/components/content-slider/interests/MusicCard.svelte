@@ -16,7 +16,7 @@
    count="top 5"
    delay={520}
    sourceUrl={music.tracks.length ? music.profileUrl : ""}
-   sourceLabel="last 30 days · Last.fm ↗"
+   sourceLabel={`last 30 days · ${music.sourceLabel} ↗`}
 >
    {#if music.tracks.length}
       <ol class="music-list">
