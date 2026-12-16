@@ -517,12 +517,12 @@ const interestMemoryPicks: InterestsSlide["memoryPicks"] = {
       },
       {
          url: "https://vndb.org/p98",
-         note: "ive already read all of their selection available aside from the ones that are not translated and i lowkey enjoyed all of them, so i suppose putting their entire catalog here is gonna make this list a bit too long",
+         note: "ive already read all of their selections available aside from the ones that are not translated and i lowkey enjoyed all of them, so i suppose putting their entire catalog here is gonna make this list a bit too long",
       },
       {
          url: "https://vndb.org/p371",
          note: [
-            "similar to Yuzusoft, ive already read (mostly) all of their selection available, its a mediocre read at best (no shade, i still enjoyed their works) but the jokes are rubbing off on me and i cant lie sometimes the writing does get fire (",
+            "similar to Yuzusoft, ive already read (mostly) all of their selections available, its a mediocre read at best (no shade, i still enjoyed their works) but the jokes are rubbing off on me and i cant lie sometimes the writing does get fire (",
             { text: "Yuna", url: "https://vndb.org/c92165" },
             " and ",
             { text: "Renai Royale", url: "https://vndb.org/v28633" },
