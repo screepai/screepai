@@ -464,7 +464,7 @@ const interestMemoryPicks: InterestsSlide["memoryPicks"] = {
          url: "https://vndb.org/v15679",
       },
       {
-         note: "if you do ever read this, dont skip out on the extra fandiscs, theyre are really good too, misaki best girl (i like mashiro's too)",
+         note: "if you do ever read this, dont skip out on the extra fandiscs, they are really good too, misaki best girl (i like mashiro's too)",
          url: "https://vndb.org/v12849",
       },
       {
