@@ -298,7 +298,7 @@ const socialLinks: readonly SocialLink[] = [
       icon: "#icon-github",
       label: "GitHub",
       tooltip:
-         "i write code to make money now so less active on here, but i do have 3 (three) public repos including this website's source code",
+         "i write code to make money now so less active on here, but i do have four (4) public repos including this website's source code",
    },
    {
       url: "https://myanimelist.net/animelist/screepy",
@@ -541,7 +541,7 @@ const interestMemoryPicks: InterestsSlide["memoryPicks"] = {
       },
       {
          url: "https://vndb.org/p8310",
-         note: "not similar to the three above, they genuinely have only made 4 VNs, i have only read 2 of them because its translated but the other 2 are not and i enjoyed the 2 that i have read, so rather than putting the 2 that i have read here, i just put their entire catalog here because so the list doesnt get too long and also because i genuinely want to read the other 2 VNs that are not translated yet",
+         note: "unlike the three above, they only have four VNs. ive enjoyed both translated ones and want to read the other two, so i listed their entire catalog to keep things concise",
       },
    ],
 };
